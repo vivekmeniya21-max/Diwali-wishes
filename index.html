@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Diwali Surprise 🎇</title>
+<style>
+  /* Layout + font (normal, not italic) */
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-style: normal; /* ensure not italic */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: linear-gradient(to bottom, #2b1055, #7597de);
+    color: #ffffff;
+    overflow: hidden;
+  }
+
+  /* Page full-screen */
+  .page {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+  }
+  .active { display: flex; }
+
+  h1, h2, p {
+    margin: 12px 0;
+    line-height: 1.4;
+    color: #fff;
+  }
+
+  /* Buttons */
+  button {
+    margin: 10px;
+    padding: 12px 24px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #ffdd55;
+    color: #2b1055;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  button:hover { transform: scale(1.06); background: #ffe486; }
+
+  /* Input */
+  input[type="text"] {
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    text-align: center;
+    outline: none;
+    width: min(360px, 80%);
+  }
+
+  /* Background emoji floaters */
+  #background {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .floater {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.8;
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) scale(0.6); opacity: 0.0; }
+    10% { opacity: 0.6; }
+    100% { transform: translateY(-20vh) scale(1.05); opacity: 0.0; }
+  }
+
+  /* Small responsive tweaks */
+  @media (max-width: 520px) {
+    button { padding: 10px 18px; font-size: 16px; border-radius: 10px; }
+    .floater { font-size: 18px; }
+  }
+
+  /* make sure personal message text wraps and preserves new lines */
+  #personalMsg { white-space: pre-wrap; font-size: 20px; max-width: 900px; }
+</style>
+</head>
+<body>
+
+<!-- Animated background (sparkles/diyas) -->
+<div id="background"></div>
+
+<!-- Page 1: Name input -->
+<div id="page1" class="page active">
+  <h2>Hey! 😇✨ What's your name?</h2>
+  <input id="nameInput" type="text" placeholder="Your name here 💖" />
+  <br />
+  <button onclick="startAdventure()">Start 🎁</button>
+</div>
+
+<!-- Page 2: Greeting -->
+<div id="page2" class="page">
+  <h1 id="greeting"></h1>
+  <p>Wishing a super bright & happy Diwali 🪔🎆💛</p>
+  <button onclick="nextPage(3)">Next ➡️</button>
+</div>
+
+<!-- Page 3: Emoji pick -->
+<div id="page3" class="page">
+  <h2>Hey <span id="name1"></span> 😜, which emoji describes me best?</h2>
+  <button onclick="nextPage(4)">😎</button>
+  <button onclick="nextPage(4)">😂</button>
+  <button onclick="nextPage(4)">😍</button>
+  <button onclick="nextPage(4)">😇</button>
+  <button onclick="nextPage(4)">🥰</button>
+  <button onclick="nextPage(4)">🤪</button>
+</div>
+
+<!-- Page 4: Diwali sweet -->
+<div id="page4" class="page">
+  <h2>Pick a Diwali sweet for me 🍬😋</h2>
+  <button onclick="nextPage(5)">Ladoo 😋</button>
+  <button onclick="nextPage(5)">Barfi 🍫</button>
+  <button onclick="nextPage(5)">Gulab Jamun 🍯</button>
+  <button onclick="nextPage(5)">Kaju Katli ✨</button>
+</div>
+
+<!-- Page 5: Would you rather -->
+<div id="page5" class="page">
+  <h2>Would you rather spend Diwali watching fireworks 🎆 or eating sweets 🍫?</h2>
+  <button onclick="nextPage(6)">Watching Fireworks 🎆</button>
+  <button onclick="nextPage(6)">Eating Sweets 🍫</button>
+</div>
+
+<!-- Page 6: Superpower -->
+<div id="page6" class="page">
+  <h2>Pick a superpower for me this Diwali 💥</h2>
+  <button onclick="nextPage(7)">Fly like a kite 🪁</button>
+  <button onclick="nextPage(7)">Glow like a diya 🪔</button>
+  <button onclick="nextPage(7)">Make you smile 😁</button>
+</div>
+
+<!-- Page 7: Firework type -->
+<div id="page7" class="page">
+  <h2>If I were a firework 🎇, what type would I be?</h2>
+  <button onclick="nextPage(8)">Sparkler ✨</button>
+  <button onclick="nextPage(8)">Rocket 🚀</button>
+  <button onclick="nextPage(8)">Big Bang 💥</button>
+</div>
+
+<!-- Page 8: Guessing -->
+<div id="page8" class="page">
+  <h2>Guess what I’m thinking now 🤔</h2>
+  <button onclick="nextPage(9)">Diwali sweets 😋</button>
+  <button onclick="nextPage(9)">You 😏</button>
+  <button onclick="nextPage(9)">School memories 😜</button>
+</div>
+
+<!-- Page 9: Vibe -->
+<div id="page9" class="page">
+  <h2>Pick your favorite Diwali vibe 🪔✨</h2>
+  <button onclick="nextPage(10)">Cozy & sweet 🍬</button>
+  <button onclick="nextPage(10)">Bright & crazy 🎆</button>
+  <button onclick="nextPage(10)">Funny & playful 😝</button>
+</div>
+
+<!-- Page 10: Compliment -->
+<div id="page10" class="page">
+  <h2>Which compliment should I give today 😇?</h2>
+  <button onclick="nextPage(11)">You’re sparkling 💖</button>
+  <button onclick="nextPage(11)">You’re funny 😜</button>
+  <button onclick="nextPage(11)">You’re smart 🧠</button>
+  <button onclick="nextPage(11)">You’re cute 😍</button>
+</div>
+
+<!-- Page 11: Dream Diwali -->
+<div id="page11" class="page">
+  <h2>If we could spend Diwali anywhere, where would it be?</h2>
+  <button onclick="nextPage(12)">Rooftop 🌌</button>
+  <button onclick="nextPage(12)">Home with sweets 🍫</button>
+  <button onclick="nextPage(12)">Park with lights 🏞️</button>
+</div>
+
+<!-- Page 12: Poll -->
+<div id="page12" class="page">
+  <h2>If I were a diya 🪔, would I be…</h2>
+  <button onclick="nextPage(13)">Small & cute ✨</button>
+  <button onclick="nextPage(13)">Bright & loud 🎇</button>
+  <button onclick="nextPage(13)">The one that melts hearts 😍</button>
+</div>
+
+<!-- Page 13: Dance -->
+<div id="page13" class="page">
+  <h2>Which dance move should I do this Diwali 💃🕺?</h2>
+  <button onclick="nextPage(14)">Sparkle twirl ✨</button>
+  <button onclick="nextPage(14)">Crazy jump 😜</button>
+  <button onclick="nextPage(14)">Chill sway 😎</button>
+</div>
+
+<!-- Page 14: Secret ask (Yes / Yes Yes Yes) -->
+<div id="page14" class="page">
+  <h2>Do you want to know a secret? 🤫💖</h2>
+  <button onclick="showSecret()">Yes 😇</button>
+  <button onclick="showSecret()">Yes Yes Yes 😜💖</button>
+</div>
+
+<!-- Page 15: Personal message (the new shayari) -->
+<div id="page15" class="page">
+  <h2>Here’s the secret 💖✨</h2>
+  <p id="personalMsg"></p>
+  <button onclick="nextPage(16)">Next ➡️</button>
+</div>
+
+<!-- Page 16: Final wishes -->
+<div id="page16" class="page">
+  <h1>Happy Diwali <span id="name2"></span> 🪔🎆💛</h1>
+  <p>May your Diwali be as bright and sweet as ever! 🍬✨🌸</p>
+  <h2>From: Vivek 😇💌</h2>
+</div>
+
+<!-- confetti library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<script>
+/* --- Interaction logic --- */
+let crushName = '';
+
+function startAdventure() {
+  const val = document.getElementById('nameInput').value.trim();
+  if (!val) {
+    alert('Please enter your name 😇');
+    return;
+  }
+  crushName = val;
+  document.getElementById('greeting').innerText = `Hey ${crushName}! 🎉✨`;
+  nextPage(2);
+}
+
+function nextPage(n) {
+  // show page n
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const next = document.getElementById('page' + n);
+  if (!next) return; // safety
+  next.classList.add('active');
+
+  // set name where needed
+  const el1 = document.getElementById('name1'); if (el1) el1.innerText = crushName;
+  const el2 = document.getElementById('name2'); if (el2) el2.innerText = crushName;
+
+  // confetti when final page appears
+  if (n === 16) {
+    confetti({ particleCount: 220, spread: 110, origin: { y: 0.6 } });
+  }
+}
+
+/* Show the new shayari as the personal message */
+function showSecret() {
+  const shayari =
+`Roshni har kone tak pahuch jaye,
+Har khushi dil se jud jaye,
+Ye Diwali sirf ghar nahi,
+Zindagi bhi roshan kar jaye 🪔✨`;
+  document.getElementById('personalMsg').innerText = shayari;
+  nextPage(15);
+}
+
+/* --- Floating background elements (sparkles & diyas) --- */
+const bg = document.getElementById('background');
+const em = ['✨','🪔','💫','🌸','🎆','🍬'];
+for (let i = 0; i < 28; i++) {
+  const s = document.createElement('div');
+  s.className = 'floater';
+  s.innerText = em[Math.floor(Math.random() * em.length)];
+  // random positions/durations
+  const left = Math.random() * 100;
+  const size = 14 + Math.random() * 36;
+  s.style.left = left + 'vw';
+  s.style.fontSize = size + 'px';
+  s.style.opacity = (0.5 + Math.random() * 0.6).toString();
+  s.style.animationDuration = (6 + Math.random() * 8) + 's';
+  s.style.animationDelay = -(Math.random() * 8) + 's';
+  bg.appendChild(s);
+}
+
+/* small safety: allow pressing Enter on name field to start */
+document.getElementById('nameInput').addEventListener('keydown', function(e){
+  if (e.key === 'Enter') startAdventure();
+});
+</script>
+</body>
+</html>
